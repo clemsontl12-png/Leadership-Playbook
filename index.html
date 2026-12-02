@@ -33,9 +33,9 @@
   /* Page background colors (vintage tones that sit with the cream) */
   --story:#E8D3CF;       /* oxblood, softened to dusty rose */
   --action:#D6DCE6;      /* navy, softened to slate blue */
+  --observation:#D0DEDD; /* petrol teal, softened to sea glass */
   --reflection:#D3DDD2;  /* British racing green, softened to sage */
   --philosophy:#E6D7BF;  /* tobacco, softened to parchment tan */
-  --next:#D0DEDD;        /* petrol teal, softened to sea glass */
   --page-bg:var(--paper);
   --serif:'Crimson Text','Iowan Old Style',Georgia,serif;
   --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -54,9 +54,9 @@ html,body{background:var(--page-bg);transition:background-color .5s ease}
 .page{--bg:var(--paper)}
 #my-leadership-story{--bg:var(--story)}
 #leadership-in-action{--bg:var(--action)}
-#reflection-and-growth{--bg:var(--reflection)}
+#leadership-observation{--bg:var(--observation)}
+#leadership-reflection{--bg:var(--reflection)}
 #my-leadership-philosophy{--bg:var(--philosophy)}
-#whats-next{--bg:var(--next)}
 .wrap{width:100%;max-width:80rem;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
 
 /* Header */
@@ -211,17 +211,17 @@ footer a:hover{color:var(--ink);text-decoration:underline}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fade,.sub-fade{opacity:1;transform:none;transition:none}.caret{display:none}}
 
 /* Smaller screens */
-@media (max-width:1040px){
+@media (max-width:1180px){
   .toggle{display:block}
   nav{position:absolute;top:72px;left:0;right:0;height:calc(100dvh - 72px);background:var(--page-bg);border-top:1px solid var(--line);overflow-y:auto}
   nav[hidden]{display:none}
   nav ul{flex-direction:column;gap:0;padding:12px clamp(20px,5vw,56px)}
   nav li{border-bottom:1px solid var(--line)}
-  nav a{padding:18px 0;font:400 28px/1.2 var(--serif);color:var(--ink)}
+  nav a{padding:18px 0;font:400 28px/1.2 var(--serif);color:var(--ink);white-space:normal}
   nav a[aria-current=page]{font-style:italic}
   nav a[aria-current=page]::after{display:none}
 }
-@media (min-width:1041px){nav[hidden]{display:block}}
+@media (min-width:1181px){nav[hidden]{display:block}}
 @media (max-width:720px){
   .about{grid-template-columns:minmax(0,1fr)}
   .photo{max-width:380px}
@@ -239,9 +239,9 @@ footer a:hover{color:var(--ink);text-decoration:underline}
       <ul>
         <li><a href="#my-leadership-story">My Leadership Story</a></li>
         <li><a href="#leadership-in-action">Leadership in Action</a></li>
-        <li><a href="#reflection-and-growth">Reflection &amp; Growth</a></li>
-        <li><a href="#my-leadership-philosophy">My Leadership Philosophy</a></li>
-        <li><a href="#whats-next">What’s Next</a></li>
+        <li><a href="#leadership-observation">Leadership Observation</a></li>
+        <li><a href="#leadership-reflection">Leadership Reflection</a></li>
+        <li><a href="#my-leadership-philosophy">My Leadership Philosophy &amp; Development Plan</a></li>
       </ul>
     </nav>
   </div>
@@ -430,41 +430,42 @@ footer a:hover{color:var(--ink);text-decoration:underline}
     </div>
   </section>
 
-  <!-- ==================== REFLECTION & GROWTH ==================== -->
-  <section class="page" id="reflection-and-growth" data-title="Reflection &amp; Growth" hidden>
+  <!-- ==================== LEADERSHIP OBSERVATION ==================== -->
+  <section class="page" id="leadership-observation" data-title="Leadership Observation" hidden>
     <div class="wrap">
       <p class="label fade">Leadership Playbook</p>
-      <h1 class="fade">Reflection &amp; Growth</h1>
+      <h1 class="fade">Leadership Observation</h1>
       <div class="rule fade"></div>
       <div class="body fade">
-        <div class="todo"><small>To be added</small><p>Add your reflections and growth here.</p></div>
+        <div class="todo"><small>To be added</small><p>Add your leadership observation here.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== MY LEADERSHIP PHILOSOPHY ==================== -->
-  <section class="page" id="my-leadership-philosophy" data-title="My Leadership Philosophy" hidden>
+  <!-- ==================== LEADERSHIP REFLECTION ==================== -->
+  <section class="page" id="leadership-reflection" data-title="Leadership Reflection" hidden>
     <div class="wrap">
       <p class="label fade">Leadership Playbook</p>
-      <h1 class="fade">My Leadership Philosophy</h1>
+      <h1 class="fade">Leadership Reflection</h1>
       <div class="rule fade"></div>
       <div class="body fade">
-        <div class="todo"><small>To be added</small><p>Write your leadership philosophy here.</p></div>
+        <div class="todo"><small>To be added</small><p>Add your leadership reflection here.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== WHAT'S NEXT ==================== -->
-  <section class="page" id="whats-next" data-title="What’s Next" hidden>
+  <!-- ==================== MY LEADERSHIP PHILOSOPHY & DEVELOPMENT PLAN ==================== -->
+  <section class="page" id="my-leadership-philosophy" data-title="My Leadership Philosophy &amp; Development Plan" hidden>
     <div class="wrap">
       <p class="label fade">Leadership Playbook</p>
-      <h1 class="fade">What’s Next</h1>
+      <h1 class="fade">My Leadership Philosophy &amp; Development Plan</h1>
       <div class="rule fade"></div>
       <div class="body fade">
-        <div class="todo"><small>To be added</small><p>Share what’s next for you here.</p></div>
+        <div class="todo"><small>To be added</small><p>Write your leadership philosophy and development plan here.</p></div>
       </div>
     </div>
   </section>
+
 
 </main>
 
@@ -480,7 +481,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
   const pages = [...document.querySelectorAll('.page')];
   const nav = document.getElementById('menu');
   const toggle = document.querySelector('.toggle');
-  const small = matchMedia('(max-width:1040px)');
+  const small = matchMedia('(max-width:1180px)');
 
   const setMenu = (open) => {
     nav.hidden = small.matches ? !open : false;
