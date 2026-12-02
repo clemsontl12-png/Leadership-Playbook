@@ -166,6 +166,8 @@ main{flex:1}
 .interview{display:block}
 .leader-card{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;padding:clamp(20px,3vw,32px);background:rgba(255,255,255,.4);border-top:1px solid var(--ink);margin-bottom:clamp(56px,7vw,88px)}
 .leader-photo{max-width:none;width:100%}
+/* Steve Ellis photo: his face is left of center in the original, so shift the crop */
+img[data-photo="ellis"]{object-position:19% 50%}
 .interview-body{max-width:56rem}
 .card-label{font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 .leader-card h2{margin-top:14px;font-size:clamp(32px,4vw,52px);line-height:1.05}
