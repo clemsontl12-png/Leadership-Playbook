@@ -194,6 +194,13 @@ main{flex:1}
   .leader-photo{max-width:260px}
 }
 
+/* Observation: facts beside the photo, and Read / Interpret / Adapt / Lead labels */
+.facts{list-style:none;margin:20px 0 0;padding:18px 0 0;border-top:1px solid rgba(17,17,17,.2);font-size:15px;line-height:1.55}
+.facts li{position:relative;padding-left:18px}
+.facts li+li{margin-top:9px}
+.facts li::before{content:"";position:absolute;left:0;top:.75em;width:8px;height:1px;background:var(--ink)}
+.part .part-step{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+
 /* Placeholder note */
 .todo{border-left:2px solid rgba(17,17,17,.25);padding-left:16px}
 .todo small{display:block;font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
@@ -436,8 +443,46 @@ footer a:hover{color:var(--ink);text-decoration:underline}
       <p class="label fade">Leadership Playbook</p>
       <h1 class="fade">Leadership Observation</h1>
       <div class="rule fade"></div>
-      <div class="body fade">
-        <div class="todo"><small>To be added</small><p>Add your leadership observation here.</p></div>
+
+      <!-- OBSERVED LEADER: photo loads from ellis.jpg next to index.html -->
+      <div class="interview">
+        <aside class="leader-card fade" aria-label="About the leader">
+          <div class="leader-photo frame"><span class="ph">Photo<br>ellis.jpg</span><img data-photo="ellis" alt="Steve Ellis"></div>
+          <div class="leader-info">
+            <p class="card-label">Leader Observation</p>
+            <h2>Steve Ellis</h2>
+            <ul class="facts">
+            <li>From England; moved to the U.S. in 1988</li>
+            <li>COO of Skydance Advertising</li>
+            <li>Founded Pump Audio (2000); sold to Getty Images for $41.3M (2007)</li>
+            <li>Co-founded WHOSAY, an influencer marketing company (2009–2010); sold to Viacom (2018)</li>
+            <li>Studied Economics &amp; Management at Wharton (UPenn)</li>
+            </ul>
+          </div>
+        </aside>
+
+        <div class="interview-body">
+          <div class="part fade">
+            <p class="part-step">Read</p>
+            <h3>What did I see?</h3>
+            <p>For my leadership observation, I chose to focus on Steve Ellis, the COO of Skydance Advertising, who came to speak to my Transforming Organizations class at NYU. I thought it would be interesting to see how someone in an executive position carries themselves and communicates with a group of college students. Instead of just listening to what he had to say, I wanted to pay attention to how he communicated and interacted with everyone in the room. What stood out to me was how conversational the environment felt. Considering his position and professional background, I expected it to feel a little more formal, but he was talking to people as if we were his friends. Students seemed comfortable asking questions and engaging in the conversation. He took the time to listen and respond to students, which made the environment feel more like an open discussion than a lecture.</p>
+          </div>
+          <div class="part fade">
+            <p class="part-step">Interpret</p>
+            <h3>What might it mean?</h3>
+            <p>Something this made me think about was the difference between having power and actually having influence over people. Obviously, Steve’s position gives him a certain level of authority, but I don’t think that’s necessarily why people want to listen to him. A lot of that comes from his experience, knowledge, and how he communicates with others. This ties into what we learned from Hughes about expert power. It also made me realize how important it is for leaders to understand who they’re communicating with and the environment they’re in.</p>
+          </div>
+          <div class="part fade">
+            <p class="part-step">Adapt</p>
+            <h3>What might need to change?</h3>
+            <p>If I were in his position, I think one of the most important things would be knowing how to read the room. The way you communicate with a group of college students is probably going to be different from how you communicate with a room full of executives. I think being able to recognize those differences and adjust your approach is something that separates good leaders from great leaders. What works in one environment isn’t necessarily going to work in another.</p>
+          </div>
+          <div class="part fade">
+            <p class="part-step">Lead</p>
+            <h3>What would effective leadership require?</h3>
+            <p>My biggest takeaway is that you don’t have to constantly remind people that you’re in a leadership position to be an effective leader. A lot of it comes down to how you carry yourself, how you communicate, and how you make other people feel. Having owned a business in the past and recently started another one, I think this is something I can apply to my own life. I want to be someone people feel comfortable approaching and having an honest conversation with. I’d much rather earn someone’s respect through my actions and the way I treat them than expect it simply because of the position I’m in.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -525,7 +570,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
     typingTimer = setTimeout(step, 150);
   };
 
-  // Photos: story-1 ... story-7, bryce and ega (.jpg, .jpeg or .png)
+  // Photos: story-1 ... story-7, bryce, ega and ellis (.jpg, .jpeg or .png)
   document.querySelectorAll('img[data-photo]').forEach((img) => {
     const exts = ['jpg', 'jpeg', 'png', 'JPG', 'JPEG', 'PNG', 'webp'];
     let n = 0;
