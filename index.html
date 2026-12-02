@@ -115,7 +115,7 @@ main{flex:1}
 .step-media{grid-area:media}
 .step-marker{grid-area:marker;justify-self:center;position:relative;z-index:1}
 .step-marker span{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--paper);font:400 24px/1 var(--serif);box-shadow:0 0 0 8px var(--page-bg)}
-.step-text{grid-area:text;max-width:30rem}
+.step-text{grid-area:text;max-width:34rem}
 .step:nth-child(odd) .step-text{justify-self:start}
 .step:nth-child(even) .step-text{justify-self:end}
 .frame{position:relative;aspect-ratio:4/5;max-width:340px;background:rgba(255,255,255,.35);overflow:hidden}
@@ -131,7 +131,7 @@ main{flex:1}
 .when{font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 .step h2{margin-top:10px;font-size:clamp(32px,3.6vw,44px);line-height:1.05}
 .step ul{list-style:none;margin:20px 0 0;padding:0;font-size:16.5px;line-height:1.6}
-.step ul li{position:relative;padding-left:18px}
+.step ul li{position:relative;padding-left:18px;text-wrap:pretty}
 .step ul li+li{margin-top:8px}
 .step ul li::before{content:"";position:absolute;left:0;top:.8em;width:8px;height:1px;background:var(--ink)}
 .lesson{margin-top:24px;padding-top:18px;border-top:1px solid rgba(17,17,17,.25);font:italic 400 clamp(21px,2.1vw,25px)/1.3 var(--serif)}
@@ -170,6 +170,11 @@ main{flex:1}
 .card-label{font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 .leader-card h2{margin-top:14px;font-size:clamp(32px,4vw,52px);line-height:1.05}
 .leader-card h2 span{color:var(--muted);font-weight:300}
+.leader-card h2 .usmc{color:inherit;font-weight:inherit;white-space:nowrap}
+/* Eagle, Globe, and Anchor next to USMC (upload ega.png). Fades in after the card. */
+.ega{height:1.05em;width:auto;margin-left:.35em;vertical-align:-.18em;opacity:0;transform:translateY(4px);transition:opacity 1.2s ease .7s,transform 1.2s ease .7s}
+.ega:not([src]){display:none}
+.leader-card.in .ega.loaded{opacity:1;transform:none}
 .card-line{margin-top:18px;font-size:15px;line-height:1.5}
 .mos{list-style:none;margin:20px 0 0;padding:18px 0 0;border-top:1px solid rgba(17,17,17,.2);font-size:15px}
 .mos li{display:flex;gap:14px;padding:5px 0}
@@ -286,7 +291,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
           <div class="step-text">
             <p class="when">2020 – 2024</p>
             <h2><span class="sr-only">Step 1: </span>High School Leadership</h2>
-            <ul><li>Voted team captain by my teammates</li><li>Received the Leadership Award (voted on by coaches)</li><li>Earned the respect of my teammates and coaches</li></ul>
+            <ul><li>Starting quarterback</li><li>Voted team captain by my teammates</li><li>Received the Leadership Award (voted on by coaches)</li><li>Received All-District honors two years in a row</li></ul>
             <p class="lesson"><small>Lesson</small>Leadership is earned through how you treat and lead others.</p>
           </div>
         </li>
@@ -296,7 +301,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
           <div class="step-text">
             <p class="when">2023</p>
             <h2><span class="sr-only">Step 2: </span>Started Top Notch</h2>
-            <ul><li>Started my own mobile car detailing business in high school</li><li>Found customers, managed money, and solved problems</li></ul>
+            <ul><li>Started my own mobile car detailing business in&nbsp;high&nbsp;school</li><li>Found customers, managed money, and solved problems</li></ul>
             <p class="lesson"><small>Lesson</small>Take initiative and turn ideas into action.</p>
           </div>
         </li>
@@ -346,7 +351,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
           <div class="step-text">
             <p class="when">2026 → Future</p>
             <h2><span class="sr-only">Step 7: </span>WheelOptic</h2>
-            <ul><li>Building a new technology business</li><li>Applying lessons from my first company</li><li>Bringing the right people together to create something bigger</li></ul>
+            <ul><li>Launched a platform that lets customers see wheels on their own vehicle before buying</li><li>Applied lessons from my first business</li></ul>
             <p class="lesson"><small>Lesson</small>Combine what I’ve learned to create an even bigger impact.</p>
           </div>
         </li>
@@ -381,7 +386,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
           <div class="leader-photo frame"><span class="ph">Photo<br>bryce.jpg</span><img data-photo="bryce" alt="Sgt. Bryce Lecuyer"></div>
           <div class="leader-info">
           <p class="card-label">Leader Interview</p>
-          <h2>Sgt. Bryce Lecuyer <span>|</span> USMC</h2>
+          <h2>Sgt. Bryce Lecuyer <span>|</span> <span class="usmc">USMC<img class="ega" data-photo="ega" alt="Eagle, Globe, and Anchor"></span></h2>
           <p class="card-line">United States Marine Corps Veteran | 2016-2026</p>
           <ul class="mos">
             <li><b>0311</b> Infantry rifleman</li>
@@ -519,11 +524,11 @@ footer a:hover{color:var(--ink);text-decoration:underline}
     typingTimer = setTimeout(step, 150);
   };
 
-  // Photos: story-1 ... story-7 and bryce (.jpg, .jpeg or .png)
+  // Photos: story-1 ... story-7, bryce and ega (.jpg, .jpeg or .png)
   document.querySelectorAll('img[data-photo]').forEach((img) => {
     const exts = ['jpg', 'jpeg', 'png', 'JPG', 'JPEG', 'PNG', 'webp'];
     let n = 0;
-    img.onload = () => img.parentElement.classList.add('loaded');
+    img.onload = () => { img.classList.add('loaded'); img.parentElement.classList.add('loaded'); };
     img.onerror = () => { if (++n < exts.length) img.src = img.dataset.photo + '.' + exts[n]; else img.removeAttribute('src'); };
     img.src = img.dataset.photo + '.' + exts[0];
   });
