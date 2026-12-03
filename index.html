@@ -126,6 +126,8 @@ main{flex:1}
 .frame.wide{aspect-ratio:3/2;max-width:480px}
 .frame.loaded .ph{display:none}
 .frame.wide.loaded{aspect-ratio:auto;background:none}
+.obs-photo{margin-top:clamp(44px,5vw,64px);max-width:560px}
+.obs-photo:not(.loaded){display:none}
 .frame.wide.loaded img{position:static;display:block;height:auto}
 .frame .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(17,17,17,.45);line-height:2}
 .when{font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
@@ -208,6 +210,9 @@ img[data-photo="ellis"]{object-position:19% 50%}
 .part .part-step{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
 
 /* Placeholder note */
+.part h4.priority{margin:40px 0 14px;padding-top:28px;border-top:1px solid rgba(17,17,17,.18);font:400 clamp(21px,2vw,25px)/1.2 var(--serif)}
+.part .part-step.field{margin-top:20px}
+.part h4.priority+.part-step.field{margin-top:0}
 .todo{border-left:2px solid rgba(17,17,17,.25);padding-left:16px}
 .todo small{display:block;font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
 .todo p{font-style:italic;color:#3d3a37}
@@ -488,6 +493,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
             <h3>What would effective leadership require?</h3>
             <p>My biggest takeaway is that you don’t have to constantly remind people that you’re in a leadership position to be an effective leader. A lot of it comes down to how you carry yourself, how you communicate, and how you make other people feel. Having owned a business in the past and recently started another one, I think this is something I can apply to my own life. I want to be someone people feel comfortable approaching and having an honest conversation with. I’d much rather earn someone’s respect through my actions and the way I treat them than expect it simply because of the position I’m in.</p>
           </div>
+          <div class="frame wide obs-photo fade"><span class="ph">Photo<br>observation.jpg</span><img data-photo="observation" alt="Leadership observation"></div>
         </div>
       </div>
     </div>
@@ -500,7 +506,24 @@ footer a:hover{color:var(--ink);text-decoration:underline}
       <h1 class="fade">Leadership Reflection</h1>
       <div class="rule fade"></div>
       <div class="body fade">
-        <div class="todo"><small>To be added</small><p>Add your leadership reflection here.</p></div>
+        <div class="part">
+          <h3>What Changed?</h3>
+          <p>One of the biggest things I’ve learned about myself throughout this semester is that I don’t always have to be in control to be a good leader. Coming into this class, I felt like I already had a pretty good understanding of leadership from my experience playing football and running my own business. However, this course has made me look back at some of those experiences a little differently.</p>
+          <p>When I was running my detailing business, I liked having control over everything because I cared about the quality of the work and the reputation of my business. I had a certain way I wanted things done, and sometimes it was easier for me to just do something myself rather than trust someone else to do it. Looking back, I realize that this wasn’t always the best approach. I wasn’t giving others as much of an opportunity to learn, grow, and take responsibility as I could have.</p>
+        </div>
+
+        <div class="part">
+          <h3>What Contributed to That Change?</h3>
+          <p>The Failure Résumé was probably one of the most meaningful assignments for me because it made me reflect on past experiences that I hadn’t really taken the time to think about. It was interesting looking back at situations where I thought I was doing the right thing and realizing there were things I could have handled differently.</p>
+          <p>Learning about the importance of self-awareness in leadership also helped me understand this. I think it’s easy to recognize what other people could be doing better, but it’s not always as easy to recognize your own weaknesses. This course has helped me become more aware of some of my own tendencies and how they can impact the people around me.</p>
+        </div>
+
+        <div class="part">
+          <h3>What Now?</h3>
+          <p>As I continue building WheelOptic and pursuing other opportunities in the future, I want to get better at trusting others and being comfortable with not having control over every little thing. I know that if I want to build a successful company, there will eventually come a point where I need to rely on other people and trust their abilities.</p>
+          <p>I also want to be more open to feedback and make an effort to learn from the people around me. I don’t think anyone ever reaches a point where they’ve completely figured out leadership. There’s always room to improve.</p>
+          <p>My biggest takeaway from this semester is that being a good leader isn’t about having all the answers or doing everything yourself. It’s about bringing out the best in the people around you while continuing to grow yourself.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -512,7 +535,55 @@ footer a:hover{color:var(--ink);text-decoration:underline}
       <h1 class="fade">My Leadership Philosophy &amp; Development Plan</h1>
       <div class="rule fade"></div>
       <div class="body fade">
-        <div class="todo"><small>To be added</small><p>Write your leadership philosophy and development plan here.</p></div>
+        <div class="part">
+          <p class="part-step">Part I</p>
+          <h3>Leadership Philosophy</h3>
+          <p>To me, leadership is about being someone that people can trust, rely on, and respect. I don’t think you necessarily have to be in a position of authority to be a leader. A lot of it is just about how you carry yourself, how you behave, how you treat people, and how you respond when things don’t go your way.</p>
+          <p>Most of my leadership experience has come from playing football and running my own business. Being a quarterback taught me a lot about leading by example and taking ownership. If you made a mistake as a quarterback, you couldn’t just let it affect you for the rest of the game because there were other people out there relying on you. I think the same applies to leadership in general. The way you react to a difficult situation can have a huge impact on the people around you.</p>
+          <p>Running my detailing business taught me a lot about myself as a leader. I’ve always been the type of person who takes initiative and wants to get things done right, but I’ve learned that being a good leader doesn’t mean you have to have control over everything. Sometimes you have to trust the people around you, allow them to make mistakes, and let them figure things out for themselves.</p>
+          <p>I also think it’s important to understand that everyone is different. Not everyone will respond to the same leadership style, and part of being a good leader is recognizing that and being willing to adapt your approach.</p>
+          <p>Some of the most important values to me are honesty, accountability, respect, and humility. I want to hold myself to the same standards that I hold others to. I want people to feel comfortable being honest with me, even if they don’t agree with something I’ve said or done.</p>
+          <p>As I continue building WheelOptic and pursuing other opportunities throughout my career, I really want to become someone that people enjoy working with and want to learn from. I don’t expect to have all the answers, and I think some of the best leaders are the ones who are comfortable admitting that they don’t.</p>
+          <p>At the end of the day, I want to be a leader who helps people reach their full potential while continuing to work toward reaching my own.</p>
+        </div>
+
+        <div class="part">
+          <p class="part-step">Part II</p>
+          <h3>Leadership Development Plan</h3>
+          <h4 class="priority">Priority 1: Learning to Trust Others</h4>
+          <p class="part-step field">Development Priority</p>
+          <p>I want to get better at trusting other people and not feeling the need to be involved in everything.</p>
+          <p class="part-step field">Why It Matters</p>
+          <p>This was something I struggled with when I was running my detailing business. I know that if I want to continue building businesses in the future, I can’t expect to do everything myself.</p>
+          <p class="part-step field">Action</p>
+          <p>Whenever I’m working on a group project or collaborating with someone else, I want to make an effort to give them ownership of a task. I’ll communicate what needs to be done and then give them the freedom to do it their own way.</p>
+          <p class="part-step field">Evidence of Growth</p>
+          <p>I’ll know I’m making progress when I feel more comfortable letting people take responsibility without constantly feeling the need to check in or step in.</p>
+          <h4 class="priority">Priority 2: Handling Setbacks Better</h4>
+          <p class="part-step field">Development Priority</p>
+          <p>I want to get better at moving on from mistakes and not letting a setback or two affect my confidence or attitude.</p>
+          <p class="part-step field">Why It Matters</p>
+          <p>Whether it’s in sports, business, or just life in general, things aren’t always going to go the way I want them to. I want to be someone who can handle those situations without letting them negatively affect the people around me.</p>
+          <p class="part-step field">Action</p>
+          <p>Whenever I experience a major setback, I’ll write down what happened, what I could have done differently, and what I can take away from it. Rather than dwelling on it, I want to focus on what I can do moving forward.</p>
+          <p class="part-step field">Evidence of Growth</p>
+          <p>I’ll know I’m getting better when I can move on from mistakes more quickly and approach difficult situations with a more positive and level-headed mindset.</p>
+          <h4 class="priority">Priority 3: Being More Open to Feedback</h4>
+          <p class="part-step field">Development Priority</p>
+          <p>I want to make more of an effort to actively seek feedback and listen to other people’s perspectives.</p>
+          <p class="part-step field">Why It Matters</p>
+          <p>I think there are always things about ourselves that we don’t see but other people do. Being open to listening to others can help us become more self-aware and, as a result, become better leaders.</p>
+          <p class="part-step field">Action</p>
+          <p>At least once a month, I want to have a conversation with a classmate, mentor, or someone I’ve worked with and ask them for honest feedback on something I could improve. I’ll then take that feedback and actually do something with it.</p>
+          <p class="part-step field">Evidence of Growth</p>
+          <p>I’ll know I’m making progress when I’m not only comfortable receiving constructive criticism but also making changes based on the feedback I receive.</p>
+        </div>
+
+        <div class="part">
+          <h3>My 90-Day Commitment</h3>
+          <p>During the next 90 days, one leadership action I commit to taking is having at least three conversations with people I respect or have worked with and asking them for honest feedback on how I am as a leader.</p>
+          <p>After each conversation, I’ll write down something I learned and one thing I can work on going forward. I want reflecting on my own leadership and learning from others to be something I continue doing even after this class is over.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -576,7 +647,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
     typingTimer = setTimeout(step, 150);
   };
 
-  // Photos: story-1 ... story-7, bryce, ega, ellis and skydance (.jpg, .jpeg or .png)
+  // Photos: story-1 ... story-7, bryce, ega, ellis, observation and skydance (.jpg, .jpeg or .png)
   document.querySelectorAll('img[data-photo]').forEach((img) => {
     const exts = ['jpg', 'jpeg', 'png', 'JPG', 'JPEG', 'PNG', 'webp'];
     let n = 0;
